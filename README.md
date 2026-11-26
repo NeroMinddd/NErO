@@ -43,6 +43,6 @@ Prefer reversing stripped binaries blindly—raw assembly, no PDB symbols, minim
 2. Build automated kernel-mode IOCTL fuzzers and continue blind audits of Windows Memory Manager components.
 3. Develop a custom x86-64 OS kernel from scratch (bootloader, physical/virtual memory manager, lock-free scheduler).
 
-##Connect
+Connect
 
 **Telegram:** [@NeroMind](https://t.me)
