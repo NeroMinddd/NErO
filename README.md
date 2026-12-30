@@ -1,48 +1,31 @@
 ### Nikita (NErO)
 `14 y.o.` | `Ring 0` | `Kernel Internals` | `Hardware Virtualization`
 
-Low-level systems developer and reverse engineer. Focusing on OS kernel internals, hypervisor architecture, and bare-metal binary analysis.
+Low-level developer and reverse engineer. Mostly into OS internals, hypervisors, and reading stripped binaries directly from assembly without PDBs.
 
-Prefer reversing stripped binaries blindly—raw assembly, no PDB symbols, minimal external lookups.
+ Current Focus
+**Hypervisor2:** Writing a Windows kernel-mode Intel VT-x hypervisor in C and x86-64 asm. Basic VMX setup, VMCS, VM-exit handlers, and EPT page swapping are working. Next up: fixing multi-core sync bugs, expanding VM-exit handling, and adding nested virtualization.
+**Kernel exploitation & mitigations:** Pool layouts, BYOVD, DKOM, SMEP/SMAP, HVCI/VBS.
 
----
 
-### Current Focus
-* **Type-2 Hypervisor (WIP):** Writing a lightweight Intel VT-x hypervisor from scratch (VMX initialization, VMCS state configuration, EPT paging, and shadow-page hooking).
-* **Windows Memory Manager RE:** Blind disassembly and static analysis of `ntoskrnl.exe` routines (`IoAllocateMdl`, `MmProbeAndLockPages`) without symbols.
-* **Kernel Exploitation & Mitigations:** Studying pool layouts, BYOVD vectors, DKOM, and hardware-enforced isolation (SMEP/SMAP, HVCI, VBS).
+Stack
+ **Languages:** C, C++, x86-64 asm, Python
+ **Arch:** Intel VT-x/VMX, EPT, AMD-V, x86-64 paging
+ **Tools:** Binary Ninja, IDA Pro, Ghidra, WinDbg (KDNET), GDB, LLDB
+ **OS:** Windows Kernel (IRP, Pools, MDL, Mm/PFN), Linux Kernel (modules, SLUB)
 
----
 
-### Stack & Environment
-* **Core:** Modern C++, x86-64 Assembly (Inline/Naked), Python (automation)
-* **Hardware/Arch:** Intel VT-x/VMX, AMD-V, x86-64 Paging & Segmentation
-* **RE & Debugging:** IDA Pro, Ghidra, WinDbg (KDNET), GDB, LLDB
-* **OS Internals:** Windows Kernel (IRP, Pools, MDL, Drivers), Linux Kernel (Modules, SLUB, POSIX)
+Projects & RE
 
----
+**Windows Memory Manager RE (`ntoskrnl.exe`)**
+Blind static analysis of `IoAllocateMdl`, `MmProbeAndLockPages`, `MmMapLockedPagesSpecifyCache`, `MiFillSystemPtes`, and `MiFastLockLeafPageTable` without symbols. Documented the internals around PFN/System PTE management, cache attributes, and leaf page-table locks.
 
-### Selected Work
 
-**Intel HAXM Driver Audit & PoC (`IntelHaxm.sys`)**
-* Reconstructed `DriverEntry` and IRP dispatch paths via raw offsets in `DRIVER_OBJECT` without PDBs.
-* Identified out-of-bounds pointer arithmetic (`Base + Index * 0x18`) in unsigned `vcpuid` handling (**CVE-2022-21812**).
-* Built a User-Mode C trigger targeting `METHOD_NEITHER` IOCTL gateways to interact with the kernel pool.
 
-**x86-64 Assembly & ABI Research**
-* Implementations of naked functions, custom shellcodes, and low-level context switching mechanics.
-* Comparative analysis of Microsoft x64 vs. System V AMD64 calling conventions and Native API layouts.
+Next
+1. Finish multi-core sync fixes, more VM-exit handlers, and nested virtualization in `Hypervisor2`.
+2. Automated kernel IOCTL fuzzing and more driver audits.
+3. Custom x86-64 OS kernel from scratch (bootloader, PMM/VMM, scheduler).
 
-**Async C++ Encrypted Messenger**
-* Non-blocking event loop built on `Boost.Asio` with explicit lifetime management (`weak_ptr` / `enable_shared_from_this`), OpenSSL transport layer, and SQLite storage.
 
----
-
-### Roadmap
-1. Finish MVP of the custom Intel VT-x hypervisor and EPT hooking engine.
-2. Build automated kernel-mode IOCTL fuzzers and continue blind audits of Windows Memory Manager components.
-3. Develop a custom x86-64 OS kernel from scratch (bootloader, physical/virtual memory manager, lock-free scheduler).
-
-Connect
-
-**Telegram:** [@NeroMind](https://t.me)
+**Telegram:** [@NeroMind](https://t.me/NeroMind)
