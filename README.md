@@ -2,6 +2,7 @@
 `14 y.o.` | `Ring 0` | `Kernel Internals` | `Hardware Virtualization`
 
 Low-level developer and reverse engineer. Mostly into OS internals, hypervisors, and reading stripped binaries directly from assembly without PDBs.
+My primary focus is vulnerability research and reverse engineering of OS kernels and hypervisors, as well as developing hypervisors and devirtualizers
 
  Current Focus
 **Hypervisor2:** Writing a Windows kernel-mode Intel VT-x hypervisor in C and x86-64 asm. Basic VMX setup, VMCS, VM-exit handlers, and EPT page swapping are working. Next up: fixing multi-core sync bugs, expanding VM-exit handling, and adding nested virtualization.
@@ -11,7 +12,7 @@ Low-level developer and reverse engineer. Mostly into OS internals, hypervisors,
 Stack
  **Languages:** C, C++, x86-64 asm, Python
  **Arch:** Intel VT-x/VMX, EPT, AMD-V, x86-64 paging
- **Tools:** Binary Ninja, IDA Pro, Ghidra, WinDbg (KDNET), GDB, LLDB
+ **Tools:** Binary Ninj, Ghidra, WinDbg (KDNET)
  **OS:** Windows Kernel (IRP, Pools, MDL, Mm/PFN), Linux Kernel (modules, SLUB)
 
 
