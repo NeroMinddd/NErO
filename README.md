@@ -24,8 +24,8 @@ Blind static analysis of `IoAllocateMdl`, `MmProbeAndLockPages`, `MmMapLockedPag
 
 Next
 1. Finish multi-core sync fixes, more VM-exit handlers, and nested virtualization in `Hypervisor2`.
-2. Automated kernel IOCTL fuzzing and more driver audits.
-3. Custom x86-64 OS kernel from scratch (bootloader, PMM/VMM, scheduler).
-
+2. Build a static devirtualizer capable of bypassing modern protections (WIP).
+3. Get into writing kernel exploits.
+4. Reverse engineer hypervisors blindly from raw assembly with zero docs/symbols.
 
 **Telegram:** [@NeroMind](https://t.me/NeroMind)
